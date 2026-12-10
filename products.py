@@ -1,3 +1,9 @@
+"""Definiert die Klasse Product für den Best-Buy-Store."""
+
+class ProductNotAvailableError(Exception):
+    """Wird ausgelöst, wenn ein deaktiviertes Produkt gekauft werden soll."""
+
+
 class Product:
     """Repräsentiert einen Produkttyp im Store (z. B. MacBook Air M2)."""
 
@@ -15,9 +21,11 @@ class Product:
         self.active = True
 
     def get_quantity(self) -> int:
+        """Gibt die aktuelle Lagermenge zurück."""
         return self.quantity
 
     def set_quantity(self, quantity):
+        """Setzt die Lagermenge; bei 0 wird das Produkt deaktiviert."""
         if not isinstance(quantity, int) or quantity < 0:
             raise ValueError("Quantity must be a non-negative integer.")
         self.quantity = quantity
@@ -25,20 +33,25 @@ class Product:
             self.deactivate()
 
     def is_active(self) -> bool:
+        """Gibt True zurück, wenn das Produkt aktiv ist."""
         return self.active
 
     def activate(self):
+        """Aktiviert das Produkt."""
         self.active = True
 
     def deactivate(self):
+        """Deaktiviert das Produkt."""
         self.active = False
 
     def show(self):
+        """Gibt das Produkt auf der Konsole aus."""
         print(f"{self.name}, Price: ${self.price}, Quantity: {self.quantity}")
 
     def buy(self, quantity) -> float:
+        """Kauft die angegebene Menge und gibt den Gesamtpreis zurück."""
         if not self.active:
-            raise Exception(f"{self.name} is not available.")
+            raise ProductNotAvailableError(f"{self.name} is not available.")
         if not isinstance(quantity, int) or quantity <= 0:
             raise ValueError("Quantity to buy must be a positive integer.")
         if quantity > self.quantity:
@@ -50,6 +63,7 @@ class Product:
 
 
 def main():
+    """Testet die Klasse Product."""
     bose = Product("Bose QuietComfort Earbuds", price=250, quantity=500)
     mac = Product("MacBook Air M2", price=1450, quantity=100)
 

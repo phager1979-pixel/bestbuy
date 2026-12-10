@@ -1,3 +1,5 @@
+"""Benutzeroberfläche (Konsolenmenü) für den Best-Buy-Store."""
+
 import products
 import store
 
@@ -8,6 +10,7 @@ def format_price(amount):
 
 
 def list_products(best_buy):
+    """Listet alle aktiven Produkte im Store auf."""
     print("------")
     for index, product in enumerate(best_buy.get_all_products(), start=1):
         print(f"{index}. ", end="")
@@ -16,10 +19,12 @@ def list_products(best_buy):
 
 
 def show_total_amount(best_buy):
+    """Zeigt die Gesamtzahl der Artikel im Store an."""
     print(f"Total of {best_buy.get_total_quantity()} items in store")
 
 
 def make_order(best_buy):
+    """Fragt Produkte und Mengen ab und führt die Bestellung aus."""
     available = best_buy.get_all_products()
     list_products(best_buy)
     print("When you want to finish order, enter empty text.")
@@ -49,11 +54,12 @@ def make_order(best_buy):
     try:
         total = best_buy.order(shopping_list)
         print(f"Order made! Total payment: ${format_price(total)}")
-    except Exception as error:
+    except (ValueError, products.ProductNotAvailableError) as error:
         print(f"Error while making order! {error}")
 
 
 def start(best_buy):
+    """Zeigt das Store-Menü an und führt die gewählte Aktion aus."""
     while True:
         print("\n   Store Menu")
         print("   ----------")
@@ -82,6 +88,7 @@ def start(best_buy):
 
 
 def main():
+    """Legt das Start-Inventar an und startet die Benutzeroberfläche."""
     # setup initial stock of inventory
     product_list = [products.Product("MacBook Air M2", price=1450, quantity=100),
                     products.Product("Bose QuietComfort Earbuds", price=250, quantity=500),
